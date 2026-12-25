@@ -1,35 +1,28 @@
 name: Release
 
-# Dipicu setiap kali sebuah tag dengan nama v* di-push ke repo, misalnya
-# setelah `git push origin v0.1.0`. Workflow ini membuat GitHub Release secara
-# otomatis agar pengguna mendapat rilis terbaru tanpa tindakan manual.
+# Jalan tiap ada tag v* yang di-push, misal v0.1.0.
+# Bikin GitHub Release otomatis biar gak perlu manual di halaman Releases.
 on:
   push:
     tags:
       - "v*"
 
+permissions:
+  contents: write
+
 jobs:
-  github-release:
+  release:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Read tag name
-        id: tag
-        run: |
-          echo "tag=${GITHUB_REF#refs/tags/}" >> "$GITHUB_OUTPUT"
-
-      - name: Create GitHub Release
+      - name: Buat release
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="${{ steps.tag.outputs.tag }}"
-          curl -sS -X POST \
-            -H "Authorization: Bearer $GITHUB_TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            https://api.github.com/repos/Ayzmi/ATrium/releases \
-            -d "{\"tag_name\":\"$TAG\",\"name\":\"ATrium Browser $TAG\",\"body\":\"Rilis $TAG dari ATrium Browser.\",\"draft\":false,\"prerelease\":false}"
+          gh release create "${GITHUB_REF_NAME}" \
+            --title "ATrium ${GITHUB_REF_NAME}" \
+            --generate-notes \
+            --latest

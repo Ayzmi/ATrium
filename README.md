@@ -1,69 +1,69 @@
-# ATrium Browser
+# ATrium
 
-Browser ringan dan modern yang dibangun dari nol menggunakan bahasa Rust.
-Proyek ini dibuat sendiri oleh Ayzmi, bukan fork atau adaptasi dari proyek
-lain. Fokusnya adalah membuat pengalaman menjelajah web yang cepat dan
-ringan, dengan arsitektur yang simpel sehingga mudah dipelihara.
+Browser ringan yang dibangun pakai Rust. Proyek iseng tapi serius — tujuan
+akhirnya bikin browser yang cepat, simpel, dan enak dipakai sehari-hari.
 
-## Fitur (versi 0.1.0 - prototype)
+Saat ini masih tahap awal (prototype). Baru bisa buka satu halaman, ada
+address bar, dan belum ada tab. Fitur lain nyusul pelan-pelan.
 
-- Satu jendela browser dengan rendering halaman web menggunakan WebView2
-  (Windows) dan WebKit (macOS) melalui `tao` dan `wry`
-- Halaman default saat pertama kali dibuka: `https://example.com`
-- Address bar ringan:
-  - Tekan `Ctrl+L` atau `Alt+D` untuk membuka address bar
-  - Ketik alamat lalu tekan `Enter` untuk navigasi
-  - `Backspace` menghapus karakter sebelumnya, `Escape` membatalkan
-- Struktur modul dasar untuk fitur tab di versi berikutnya (`src/tabs.rs`)
+## Yang sudah jalan
 
-## Cara menjalankan
+- Jendela browser pakai `tao`, halaman web di-render lewat `wry`
+  (WebView2 di Windows, WebKit di macOS)
+- Buka halaman awal `https://example.com` waktu pertama dijalankan
+- Address bar:
+  - `Ctrl+L` atau `Alt+D` buka address bar
+  - ketik alamat lalu `Enter` buat pindah
+  - `Backspace` hapus, `Escape` batal
 
-Persyaratan: Windows (WebView2 runtime perlu terpasang di perangkat target).
+## Jalanin
+
+Butuh Rust (stable) dan WebView2 runtime (biasanya udah ada di Windows).
 
 ```powershell
 cargo run
 ```
 
-Setelah berhasil, jendela browser akan terbuka dan menampilkan halaman contoh.
-Tekan `Ctrl+L` lalu ketik alamat web untuk menavigasi ke situs lain.
-
-## Membangun
+## Build & test
 
 ```powershell
 cargo build
-cargo check
 cargo test
 ```
 
-## Mendistribusikan / Rilis
+## Rilis
 
-Proyek ini memiliki skrip dan workflow otomatis untuk versi dan tag:
-
-- `scripts/bump-version.ps1` - mengulang nomor versi di `Cargo.toml`
-- `scripts/release.ps1` - commit versi baru, buat tag `vX.Y.Z`, dan push ke GitHub
-- `.github/workflows/release.yml` - saat tag `v*` di-push, GitHub Actions akan
-  membuat rilis (release) secara otomatis melalui GitHub API
-
-Alur rilis umum:
+Versi ada di `Cargo.toml`. Buat naikin versi:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/bump-version.ps1
+```
+
+Buat commit versi baru, bikin tag, dan push sekaligus:
+
+```powershell
 powershell -ExecutionPolicy Bypass -File scripts/release.ps1
 ```
 
-Atau langsung tag manual:
+Atau manual:
 
 ```powershell
 git tag v0.1.0
 git push origin main --tags
 ```
 
-Tag yang di-push (`v*`) akan memicu `.github/workflows/release.yml` untuk
-membuat rilis di GitHub sehingga pengguna mendapat rilis otomatis.
+Setiap tag `v*` yang di-push bakal otomatis bikin GitHub Release lewat
+Actions (`.github/workflows/release.yml`).
+
+## Struktur
+
+```
+src/main.rs   entry point, window + address bar
+src/tabs.rs   tempat fitur tab nanti
+scripts/      helper buat versi & rilis
+```
 
 ## Catatan
 
-- Proyek ini masih berupa prototipe. Rendering halaman dan address bar
-  diperkaya bertahap pada rilis berikutnya.
-- Tidak ada dependensi tambahan ke AI atau jembatan eksternal selain
-  `tao`, `wry`, dan runtime WebView2/WebKit yang menyediakannya.
+Belum ada extension, bookmark, ato multi-tab. Semua masih sederhana biar
+gampang dikembangin. Kalau mau bantu, silakan.
