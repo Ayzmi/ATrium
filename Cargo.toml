@@ -1,0 +1,11 @@
+[package]
+name = "atrium-browser"
+version = "0.1.0"
+edition = "2021"
+description = "Light browser built in Rust, made by Ayzmi."
+license = "MIT"
+repository = "https://github.com/Ayzmi/ATrium"
+
+[dependencies]
+tao = "0.32"
+wry = "0.46"

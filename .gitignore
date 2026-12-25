@@ -1,0 +1,12 @@
+# Proyek ATrium Browser
+target/
+Cargo.lock
+*.log
+
+# File sementara Windows
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# Folder kerja editor
+.vscode/
